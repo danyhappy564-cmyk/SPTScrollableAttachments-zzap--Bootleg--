@@ -1,3 +1,8 @@
+<p align="center">
+  <a href="README.md"><img alt="한국어 (현재 문서)" src="https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-%ED%98%84%EC%9E%AC%20%EB%AC%B8%EC%84%9C-1f6feb?style=for-the-badge"></a>
+  <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-Read%20in%20English-6e7681?style=for-the-badge"></a>
+</p>
+
 
 
 ### ⚠️ IMPORTANT NOTICE / DISCLAIMER
@@ -17,14 +22,7 @@
 
 ## 변경 이력
 
-- 2026-10-13 04:38 — README 맨 위 원작자 표기를 한 줄씩 나눠 보기 쉽게 정리 (내용 변화 없음)
-- 2026-09-26 17:30 (KST) — v1.2.0: SPT 4.1 포팅 + 기능 추가
-  - **더 좋은 부착물 노란 테두리 표시** 추가: 무기 개조 화면에서 부착물 목록(드롭다운)을 열면, 지금 그 슬롯에 달린 부착물보다 에르고/반동(선택: 정확도·무게)이 좋은 부착물 칸에 노란 테두리가 칠해집니다.
-  - **F12 메뉴에서 기능별 켜기/끄기** 추가: "스크롤 기능 사용", "더 좋은 부착물 테두리 표시" 각각 따로 끌 수 있고, 게임 중에 바로 적용됩니다.
-  - 스크롤을 끄면 목록이 원래 게임 방식(스크롤 없이 전부 펼쳐짐)으로 완전히 되돌아가도록 원래 값을 저장해뒀다가 복원합니다.
-  - 버그 수정: 개조 화면을 한 번도 안 연 상태에서 마우스 휠을 쓰거나 F12 설정을 바꾸면 오류(NullReference)가 날 수 있던 부분을 고쳤습니다.
-  - 버그 수정: 설정보다 패치가 먼저 켜지던 순서를 바꿔서, 시작 직후 설정값을 못 읽는 일이 없게 했습니다.
-  - 빌드 설정을 SPT 4.1 경로(`E:\SPT 4.1`) 기준으로 바꾸고, Release 빌드 시 배포용 zip(`Dist/`)을 자동으로 만듭니다.
+전체 변경 이력 2개는 [`changelog/`](changelog/) 폴더에 10개씩 나눠 있습니다 (번호가 클수록 최신, 최신 파일: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). 릴리즈별 요약은 [Releases](../../releases).
 
 ## 이 모드가 하는 일
 
