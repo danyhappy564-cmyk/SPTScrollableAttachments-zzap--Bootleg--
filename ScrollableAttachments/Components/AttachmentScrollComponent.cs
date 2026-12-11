@@ -4,6 +4,7 @@ using AttachmentScrolling.Config;
 using EFT.UI;
 using EFT.UI.WeaponModding;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace AttachmentScrolling.Components;
@@ -13,6 +14,8 @@ namespace AttachmentScrolling.Components;
 public class AttachmentScrollComponent : MonoBehaviour
 {
     private static readonly List<AttachmentScrollComponent> Instances = new();
+
+    public AttachmentScrollComponent(IntPtr pointer) : base(pointer) { }
 
     private ScrollRect _scrollRect;
     private RectMask2D _rectMask;
@@ -37,7 +40,7 @@ public class AttachmentScrollComponent : MonoBehaviour
     private bool _applied;
     private bool _hovering;
 
-    // 마우스가 스크롤 켜진 드롭다운 위에 있으면 true → 무기 미리보기 줌(ScrollTrigger)을 막는다
+    // 마우스가 스크롤 켜진 드롭다운 위에 있으면 true → 무기 미리보기 확대를 막는다
     public static bool HoveringDropdown
     {
         get
@@ -123,8 +126,8 @@ public class AttachmentScrollComponent : MonoBehaviour
         _scrollRect.scrollSensitivity = GeneralConfig.ScrollSpeed.Value;
 
         HoverTrigger trigger = dropDown.gameObject.AddComponent<HoverTrigger>();
-        trigger.OnHoverStart += (_) => _hovering = true;
-        trigger.OnHoverEnd += (_) => _hovering = false;
+        trigger.add_OnHoverStart((Action<PointerEventData>)(_ => _hovering = true));
+        trigger.add_OnHoverEnd((Action<PointerEventData>)(_ => _hovering = false));
 
         Instances.Add(this);
 

@@ -2,6 +2,7 @@ using System;
 using AttachmentScrolling.Config;
 using EFT.InventoryLogic;
 using EFT.UI.DragAndDrop;
+using Il2CppInterop.Runtime;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -55,8 +56,9 @@ public static class BetterAttachmentHighlighter
         bool enabled = GeneralConfig.HighlightEnabled.Value;
         int marked = 0;
 
-        foreach (Transform child in container)
+        for (int i = 0; i < container.childCount; i++)
         {
+            Transform child = container.GetChild(i);
             ItemView view = child.GetComponent<ItemView>();
             if (view == null)
             {
@@ -112,18 +114,18 @@ public static class BetterAttachmentHighlighter
 
     public static bool IsBetter(Item candidate, Item current)
     {
-        if (candidate is not Mod cand)
+        if (!Il2.Is<Mod>(candidate, out Mod cand))
         {
             return false;
         }
 
-        if (current != null && candidate.TemplateId.Equals(current.TemplateId))
+        if (current != null && candidate.StringTemplateId == current.StringTemplateId)
         {
             return false;
         }
 
         // 빈 슬롯이면 "아무것도 안 단 상태"(전부 0)와 비교
-        Mod cur = current as Mod;
+        Mod cur = Il2.As<Mod>(current);
         float curErgo = cur != null ? cur.Ergonomics : 0f;
         float curRecoil = cur != null ? cur.Recoil : 0f;
         float curAccuracy = cur != null ? cur.Accuracy : 0f;
@@ -174,6 +176,8 @@ public class BetterAttachmentBorder : MonoBehaviour
     private GameObject _root;
     private Image[] _edges;
 
+    public BetterAttachmentBorder(IntPtr pointer) : base(pointer) { }
+
     public void SetVisible(bool visible)
     {
         if (visible)
@@ -204,9 +208,9 @@ public class BetterAttachmentBorder : MonoBehaviour
             return;
         }
 
-        _root = new GameObject("SA_BetterBorder", typeof(RectTransform));
+        _root = new GameObject("SA_BetterBorder", Il2CppType.Of<RectTransform>());
         _root.layer = gameObject.layer;
-        RectTransform rootRect = (RectTransform)_root.transform;
+        RectTransform rootRect = _root.GetComponent<RectTransform>();
         rootRect.SetParent(transform, false);
         Stretch(rootRect);
 
@@ -217,7 +221,7 @@ public class BetterAttachmentBorder : MonoBehaviour
         _edges = new Image[4];
         for (int i = 0; i < 4; i++)
         {
-            GameObject edge = new GameObject($"Edge{i}", typeof(RectTransform));
+            GameObject edge = new GameObject($"Edge{i}", Il2CppType.Of<RectTransform>());
             edge.layer = gameObject.layer;
             edge.transform.SetParent(rootRect, false);
             Image image = edge.AddComponent<Image>();

@@ -22,61 +22,58 @@
 
 ## Changelog
 
-The full changelog (2 entries) is in the [`changelog/`](changelog/) folder, 10 per file (higher number = newer, latest: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). Per-release summaries: [Releases](../../releases).
+The full changelog (3 entries) is in the [`changelog/`](changelog/) folder, 10 per file (higher number = newer, latest: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). Per-release summaries: [Releases](../../releases).
 
-## What this mod does
+# Scrollable Attachments
 
-- Makes the **attachment-selection list scrollable** on weapon-modding/preset-editing screens (upstream feature). Scrolling over the list does not also zoom the weapon preview behind it.
-- **(Added)** Marks attachments better than the installed one with a **yellow border**.
+Turns the long part list of the weapon modding screen into a **window you can scroll with the mouse wheel**, and puts a **yellow border on parts that are better** than the installed one.
 
-## Installation
+**Current target: SPT 5.0**
 
-1. Extract `Dist/ScrollableAttachments-SPT4.1-v1.2.0.zip` into `E:\SPT 4.1`
-   → `E:\SPT 4.1\BepInEx\plugins\ScrollableAttachments\ScrollableAttachments.dll`
-2. Launch the game and configure in F12 BepInEx Configuration Manager → `ScrollableAttachments`
+Original: [peinwastaken/SPTScrollableAttachments](https://github.com/peinwastaken/SPTScrollableAttachments). The yellow border was added in this fork.
 
-## F12 BepInEx Configuration Manager settings
+## How to use
 
-### 1. 스크롤 (Scrolling)
+Click a part slot in the weapon modding or preset editing screen and scroll over the list. The weapon behind it does not zoom while the cursor is over the list.
 
-| Setting | Default | Description |
+## Settings (F12)
+
+The F12 entries are in Korean.
+
+### 1. 스크롤 (scrolling)
+
+| Setting | Default | Meaning |
 |---|---|---|
-| 스크롤 기능 사용 (Enable scrolling) | On | Off restores the original game list |
-| 스크롤 속도 (Scroll speed) | 32 | Movement per wheel notch |
-| 목록 열 개수 (List columns) | 6 | Slots per row |
-| 목록 높이 (List height) | 420 | List window height |
+| 스크롤 기능 사용 (enable) | on | Off: the normal list of the game |
+| 스크롤 속도 (speed) | 32 | Distance per wheel step |
+| 목록 열 개수 (columns) | 6 | Slots per row |
+| 목록 높이 (height) | 420 | Height of the list window |
 
-### 2. 더 좋은 부착물 표시 (Highlight better attachments)
+### 2. 더 좋은 부착물 표시 (better parts)
 
-| Setting | Default | Description |
+| Setting | Default | Meaning |
 |---|---|---|
-| 더 좋은 부착물 테두리 표시 (Highlight better attachments) | On | Master border toggle |
-| 비교: 에르고(인체공학) (Compare: ergonomics) | On | Higher is better |
-| 비교: 반동 (Compare: recoil) | On | Lower (more negative) is better |
-| 비교: 정확도 (Compare: accuracy) | Off | Higher is better |
-| 비교: 무게 (Compare: weight) | Off | Lighter is better (attachment's own weight only) |
-| 판정 방식 (Comparison mode) | NoneWorse | NoneWorse = no enabled criterion is worse and at least one is better / AnyBetter = any one is better |
-| 테두리 색 (Border color) | Yellow | |
-| 테두리 두께 (Border thickness) | 2 | 1~6 pixels |
+| 더 좋은 부착물 테두리 표시 (show border) | on | The whole border feature |
+| 비교: 에르고 (ergonomics) | on | Higher is better |
+| 비교: 반동 (recoil) | on | Lower is better |
+| 비교: 정확도 (accuracy) | off | Higher is better |
+| 비교: 무게 (weight) | off | Lighter is better |
+| 판정 방식 (rule) | NoneWorse | `NoneWorse`: nothing enabled gets worse and at least one improves. `AnyBetter`: at least one improves |
+| 테두리 색 (color) | yellow | |
+| 테두리 두께 (thickness) | 2 | 1 to 6 |
 
-**Comparison notes**
-- Empty slots compare against nothing installed (all zeros). For example, an empty foregrip slot highlights grips with positive ergonomics and no recoil increase.
-- Compares **only the attachment's own stats**, excluding child attachments (e.g. a foregrip on a handguard).
-- Does not highlight the same attachment already installed.
+Only the values of the part itself are compared, not the parts mounted on it. An empty slot is compared with having nothing installed.
 
-## Building (for developers)
+## Install
 
-- `SPTPath` in `Directory.Build.props` is set to `E:\SPT 4.1`. Change it there if yours differs.
-- `dotnet build -c Release` → copies the DLL to `E:\SPT 4.1\BepInEx\plugins\ScrollableAttachments` and creates a zip in `Dist/`.
-- References: `Assembly-CSharp`/`Comfort`/`Sirenix.Serialization`/`UnityEngine.UI` from `EscapeFromTarkov_Data\Managed`; `BepInEx`/`0Harmony` from `BepInEx\core`; `BepInEx\plugins\spt\spt-reflection.dll`.
-- Building against a fake (1.0.0.0) `spt-reflection.dll` creates a DLL rejected by the launcher, so the build explicitly fails for it.
+Extract `ScrollableAttachments-2.0.0.zip` into the SPT folder. It is a single client plugin.
 
-## Checks needed (in-game testing)
+`BepInEx/plugins/ScrollableAttachments/ScrollableAttachments.dll`
 
-Only compilation against real 4.1 game assemblies was verified in the container. Please check the following in game.
+## Build
 
-1. Yellow borders fit the slot edges when opening the modding-screen list
-2. The list returns to its normal layout after toggling scrolling in F12
-3. No yellow borders remain on inventory/stash slots after closing the list
-4. `BepInEx\LogOutput.log` contains `[Highlight] first apply:` / `[Scroll] enabled`
+```
+dotnet build ScrollableAttachments.sln -c Release
+```
 
+Creates `release/ScrollableAttachments-<version>.zip`. No game install needed.

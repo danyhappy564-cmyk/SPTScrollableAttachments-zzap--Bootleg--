@@ -1,7 +1,6 @@
 using AttachmentScrolling.Components;
 using EFT.UI;
 using HarmonyLib;
-using SPT.Reflection.Patching;
 using System.Reflection;
 
 namespace AttachmentScrolling.Patches;
