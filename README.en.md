@@ -30,6 +30,8 @@ Turns the long part list of the weapon modding screen into a **window you can sc
 
 **Current target: SPT 5.0**
 
+On SPT 4.1, use the [previous release (v1)](https://github.com/danyhappy564-cmyk/SPTScrollableAttachments-zzap--Bootleg--/releases/tag/v1). Its source is on the [`4.1` branch](https://github.com/danyhappy564-cmyk/SPTScrollableAttachments-zzap--Bootleg--/tree/refs/heads/4.1).
+
 Original: [peinwastaken/SPTScrollableAttachments](https://github.com/peinwastaken/SPTScrollableAttachments). The yellow border was added in this fork.
 
 ## How to use

@@ -30,6 +30,8 @@
 
 **현재 기준 SPT 5.0**
 
+SPT 4.1을 쓰시면 [이전 판(v1)](https://github.com/danyhappy564-cmyk/SPTScrollableAttachments-zzap--Bootleg--/releases/tag/v1)을 받으십시오. 소스는 [`4.1` 브랜치](https://github.com/danyhappy564-cmyk/SPTScrollableAttachments-zzap--Bootleg--/tree/refs/heads/4.1)에 있습니다.
+
 원작: [peinwastaken/SPTScrollableAttachments](https://github.com/peinwastaken/SPTScrollableAttachments). 노란 테두리 기능은 이 포크에서 넣은 것입니다.
 
 ## 쓰는 법
